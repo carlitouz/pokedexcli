@@ -5,7 +5,16 @@ import (
 	"fmt"
 	"os"
 	"strings"
+
+	"github.com/carlitouz/pokedexcli/internal/pokeapi"
 )
+
+type config struct {
+	commands      map[string]cliCommand
+	pokeapiClient pokeapi.Client
+	nextUrl       *string
+	previousUrl   *string
+}
 
 func startRepl(cfg *config) {
 	scanner := bufio.NewScanner(os.Stdin)
@@ -33,13 +42,6 @@ func startRepl(cfg *config) {
 	}
 }
 
-type config struct {
-	commands map[string]cliCommand
-	next     string
-	previous string
-}
-
-// commands have a name, description and a function.
 type cliCommand struct {
 	name        string
 	description string
