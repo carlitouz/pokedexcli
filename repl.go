@@ -7,6 +7,7 @@ import (
 	"strings"
 
 	"github.com/carlitouz/pokedexcli/internal/pokeapi"
+	"github.com/carlitouz/pokedexcli/internal/pokemon"
 )
 
 type config struct {
@@ -14,6 +15,7 @@ type config struct {
 	pokeapiClient pokeapi.Client
 	nextUrl       *string
 	previousUrl   *string
+	pokedex       map[string]pokemon.Pokemon
 }
 
 func startRepl(cfg *config) {
@@ -80,6 +82,16 @@ func getCommands() map[string]cliCommand {
 			name:        "explore <location>",
 			description: "Explore a location.",
 			callback:    commandExplore,
+		},
+		"catch": {
+			name:        "catch <pokemon name>",
+			description: "Catch a pokemon",
+			callback:    commandCatch,
+		},
+		"inspect": {
+			name:        "inspect",
+			description: "Inspect one of your caught Pokemons",
+			callback:    commandInspect,
 		},
 	}
 	return commands

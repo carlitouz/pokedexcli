@@ -4,6 +4,7 @@ import (
 	"time"
 
 	"github.com/carlitouz/pokedexcli/internal/pokeapi"
+	"github.com/carlitouz/pokedexcli/internal/pokemon"
 )
 
 func main() {
@@ -11,6 +12,7 @@ func main() {
 	cfg := &config{
 		commands:      getCommands(),
 		pokeapiClient: pokeClient,
+		pokedex:       map[string]pokemon.Pokemon{},
 	}
 	startRepl(cfg)
 }
