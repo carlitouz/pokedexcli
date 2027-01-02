@@ -21,20 +21,25 @@ func startRepl(cfg *config) {
 	for {
 		fmt.Print("Pokedex > ")
 		scanner.Scan()
+		_ = scanner.Err()
 
-		inputWords := cleanInput(scanner.Text())
-		if len(inputWords) == 0 {
+		words := cleanInput(scanner.Text())
+		if len(words) == 0 {
 			continue
 		}
 
-		commandName := inputWords[0]
-		command, exists := cfg.commands[commandName]
+		commandName := words[0]
+		args := []string{}
+		if len(words) > 1 {
+			args = words[1:]
+		}
 
+		command, exists := cfg.commands[commandName]
 		if !exists {
 			fmt.Println("Unknown command")
 			continue
 		}
-		err := command.callback(cfg)
+		err := command.callback(cfg, args...)
 		if err != nil {
 			fmt.Println(err)
 		}
@@ -45,7 +50,7 @@ func startRepl(cfg *config) {
 type cliCommand struct {
 	name        string
 	description string
-	callback    func(*config) error
+	callback    func(*config, ...string) error
 }
 
 // Generate the commands accepted in the program
@@ -70,6 +75,11 @@ func getCommands() map[string]cliCommand {
 			name:        "mapb",
 			description: "Displays the previous 20 locations",
 			callback:    commandMapBack,
+		},
+		"explore": {
+			name:        "explore <location>",
+			description: "Explore a location.",
+			callback:    commandExplore,
 		},
 	}
 	return commands
